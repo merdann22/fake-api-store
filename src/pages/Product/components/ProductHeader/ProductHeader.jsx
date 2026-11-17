@@ -1,5 +1,5 @@
 import {getProduct} from "../../../../services/api";
-import {useParams, Link} from "react-router-dom";
+import {useParams} from "react-router-dom";
 import {useEffect, useState} from "react";
 import Rating from "../../../../components/Rating/Rating";
 import "./ProductHeader.scss";
