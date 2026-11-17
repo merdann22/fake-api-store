@@ -15,7 +15,7 @@ export default function Header () {
                     <NavLink to={"/"}>Главная</NavLink>
                 </div>
                 <nav className="header__nav">
-                    <NavLink to={'/products/category'}>Каталог</NavLink>
+                    <NavLink to={"/catalog"}>Каталог</NavLink>
                     <NavLink to={"/about"}>О проекте</NavLink>
                 </nav>
                 <div className="header__actions">

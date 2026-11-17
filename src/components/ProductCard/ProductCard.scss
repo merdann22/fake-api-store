@@ -20,14 +20,16 @@
     height: 90%;
   }
 
-  &__title {
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    width: 80%;
-    overflow: hidden;
+  &__link {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    color: inherit;
+    text-decoration: none;
   }
 
-  &__btn {
+  &__btn, &__counter-btn {
+    margin-top: auto;
     display: inline-block;
     padding: var(--p-btn);
     border-radius: var(--br-btn);
@@ -39,5 +41,19 @@
     &:hover {
       background-color: rgb(var(--bg-rgb-btn));
     }
+  }
+
+  &__counter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  &__title {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 80%;
+    overflow: hidden;
   }
 }

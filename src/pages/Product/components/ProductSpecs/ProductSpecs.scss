@@ -1,0 +1,12 @@
+.pr-specs {
+  display: flex;
+  flex-direction: column;
+  div {
+    display: flex;
+    justify-content: space-between;
+
+    li {
+      margin: 10px;
+    }
+  }
+}

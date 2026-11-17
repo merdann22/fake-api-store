@@ -1,0 +1,46 @@
+.info-pr {
+  &__container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    justify-items: center;
+    align-items: center;
+  }
+
+  &__image {
+    align-self: center;
+    justify-self: center;
+    width: 50%;
+    max-width: 500px;
+    object-fit: contain;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  &__title {
+    grid-area: info-title;
+  }
+
+  &__price {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+
+    span {
+      padding: 5px 10px;
+      border-radius: 20px;
+      filter: brightness(1.8);
+    }
+
+    span:nth-child(2) {
+      background-color: indianred;
+    }
+    span:last-child {
+      background-color: darkolivegreen;
+    }
+  }
+}
