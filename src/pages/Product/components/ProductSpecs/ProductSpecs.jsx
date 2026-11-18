@@ -1,31 +1,11 @@
-import {getProduct} from '../../../../services/api';
-import {useParams} from "react-router-dom";
-import {useEffect, useState} from "react";
 import "./ProductSpecs.scss";
 
-export default function ProductSpecs () {
-    const {id} = useParams();
-
-    const [product, setProduct] = useState([]);
-
-    useEffect(() => {
-        const loadProduct = async () => {
-            const data = await getProduct(id);
-            setProduct([data]);
-        };
-        loadProduct();
-    },[id]);
-
-    if (!product) {
-        return <div>Loading...</div>;
-    }
-
+export default function ProductSpecs (product) {
     return (
-
-        <section className="pr-specs">
+        <section className="pr-specs-container">
             <h2>Характеристики</h2>
 
-            <div>
+            <div className="spec-list">
                 <ul>
                     <li>Бренд</li>
                     <li>Артикул</li>

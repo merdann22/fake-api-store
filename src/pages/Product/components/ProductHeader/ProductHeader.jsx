@@ -1,32 +1,10 @@
-import {getProduct} from "../../../../services/api";
-import {useParams} from "react-router-dom";
-import {useEffect, useState} from "react";
 import Rating from "../../../../components/Rating/Rating";
 import "./ProductHeader.scss";
 
-export default function ProductHeader() {
+export default function ProductHeader({product}) {
 
-    const {id} = useParams();
-
-    const [product, setProduct] = useState([]);
-
-    useEffect(() => {
-        const loadProduct = async () => {
-            const data = await getProduct(id);
-            setProduct([data]);
-        };
-        loadProduct();
-    },[id]);
-
-    if (!product) {
-        return <div>Loading...</div>;
-    }
-
-
-    console.log(product, id);
     return (
         <section className="info_pr">
-            {product.map((product) => (
                 <div key={product.id} className="info-pr__container">
                     <img className="info-pr__image" src={product.thumbnail} alt={product.title}/>
                     <div className="info-pr__info">
@@ -54,7 +32,6 @@ export default function ProductHeader() {
                         </div>
                     </div>
                 </div>
-            ))};
 
         </section>
     )

@@ -1,12 +1,28 @@
-.pr-specs {
+.pr-specs-container {
   display: flex;
   flex-direction: column;
-  div {
+  padding: 20px;
+  width: 50%;
+
+  h2 {
+    margin-bottom: 20px;
+  }
+
+  .spec-list {
     display: flex;
     justify-content: space-between;
 
     li {
       margin: 10px;
     }
+
+    ul:last-child {
+      li {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
   }
 }

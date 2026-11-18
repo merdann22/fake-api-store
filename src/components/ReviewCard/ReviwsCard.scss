@@ -1,0 +1,38 @@
+.review-container {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-height: 100px;
+  align-content: flex-start;
+  margin: 0 10px;
+  gap: 10px;
+
+  &__avatar {
+    display: flex;
+    background: #1b2a3e;
+    border-radius: 50%;
+    color: white;
+    width: 50px;
+    height: 50px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__header {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 20px;
+
+  }
+  &__name, &__email {
+    margin-bottom: 5px;
+  }
+
+
+  &__date {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+  }
+}
