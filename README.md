@@ -1,8 +1,8 @@
-[Открыть демо-версию](https://fake-api-store-lac.vercel.app/)
-
 # Fake Store
 
 Учебный интернет-магазин на React с каталогом товаров, поиском, фильтрацией и корзиной. Данные о товарах и пользователях загружаются из [DummyJSON](https://dummyjson.com/).
+
+[Открыть демо-версию](https://fake-api-store-lac.vercel.app/)
 
 ## Стек
 
