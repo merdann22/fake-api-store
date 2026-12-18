@@ -1,179 +1,90 @@
-# 🛍️ Fake API Store
+[Открыть демо-версию](https://fake-api-store-lac.vercel.app/)
 
-Интернет-магазин, разработанный на **React** с использованием **Fake Store API**.
+# Fake Store
 
-🔗 **Demo:** https://fake-api-store-lac.vercel.app/
+Учебный интернет-магазин на React с каталогом товаров, поиском, фильтрацией и корзиной. Данные о товарах и пользователях загружаются из [DummyJSON](https://dummyjson.com/).
 
-## 🛠 Техналогии
+## Стек
 
-* React 19
-* JavaScript
-* SCSS
-* Axios
-* Fake Store API
+- JavaScript
+- React 19 и Create React App (`react-scripts`)
+- React Router DOM
+- SCSS (Sass)
+- Axios
+- Context API
+- `react-icons`, `react-loading-skeleton`, `react-toastify`, `swiper`
 
-## 📦 NPM Packages
+## Установка и запуск
 
-Основные библиотеки, используемые в проекте:
-
-* `axios` — запросы к API
-* `react-router-dom` — маршрутизация
-* `react-icons` — иконки
-* `react-loading-skeleton` — Skeleton Loading
-* `react-toastify` — уведомления
-* `sass` — работа с SCSS
-* `swiper` — слайдеры
-
-## 📁 Project Structure
-
-```text
-src/
-│
-├── assets/                         # Изображения и другие ресурсы
-│
-├── components/                     # Переиспользуемые компоненты
-│   │
-│   ├── Footer/
-│   │   ├── Footer.jsx
-│   │   └── Footer.scss
-│   │
-│   ├── Header/
-│   │   ├── Header.jsx
-│   │   └── Header.scss
-│   │
-│   └── ProductCard/
-│       ├── ProductCard.jsx
-│       └── ProductCard.scss
-│
-├── context/                        # Глобальное состояние приложения
-│   └── CartContext.jsx
-│
-├── layout/                         # Общая структура страниц
-│   ├── Layout.jsx
-│   └── Layout.scss
-│
-├── pages/                          # Страницы приложения
-│   │
-│   ├── About/
-│   │   ├── About.jsx
-│   │   └── About.scss
-│   │
-│   ├── Cart/
-│   │   ├── Cart.jsx
-│   │   └── Cart.scss
-│   │
-│   ├── Catalog/
-│   │   ├── Catalog.jsx
-│   │   └── Catalog.scss
-│   │
-│   ├── Home/
-│   │   ├── Home.jsx
-│   │   └── Home.scss
-│   │
-│   ├── Product/
-│   │   ├── Product.jsx
-│   │   └── Product.scss
-│   │
-│   └── Profile/
-│       ├── Profile.jsx
-│       └── Profile.scss
-│
-├── router/                         # Настройка маршрутизации
-│   └── Router.jsx
-│
-├── services/                       # Работа с API
-│   └── api.js
-│
-├── styles/                         # Глобальные стили
-│   └── global.scss
-│
-├── App.jsx
-├── App.css
-├── index.css
-└── index.js
-```
-
-## 🌐 API
-
-Для получения данных о товарах и категориях используется:
-
-**Fake Store API**
-
-https://fakestoreapi.com/
-
-API-запросы находятся в:
-
-```text
-src/services/api.js
-```
-
-
-## ✨ Features
-
-* Получение товаров из API
-* Получение категорий из API
-* Поиск товаров
-* Фильтрация по категориям
-* Сортировка товаров
-* Просмотр отдельного товара
-* Добавление товаров в корзину
-* Изменение количества товаров
-* Удаление товаров из корзины
-* Глобальное состояние корзины через Context API
-* Слайдеры товаров
-* Skeleton Loading
-* Toast-уведомления
-* Адаптивная верстка
-
-
-## 🚀 Installation
-
-Клонировать репозиторий:
+Требуется Node.js и npm.
 
 ```bash
 git clone <repository-url>
-```
-
-Перейти в папку проекта:
-
-```bash
 cd fake-store
-```
-
-Установить зависимости:
-
-```bash
 npm install
-```
-
-Запустить проект:
-
-```bash
 npm start
 ```
 
-После запуска приложение будет доступно локально.
+После запуска приложение доступно по адресу `http://localhost:3000`.
 
-## 📚 Libraries
+Другие команды:
 
-Установленные основные зависимости проекта:
-
-```text
-axios
-react-icons
-react-loading-skeleton
-react-router-dom
-react-toastify
-sass
-swiper
+```bash
+npm run build  # production-сборка
+npm test       # запуск тестов Create React App
 ```
 
-## 🎯 Project Purpose
+## Маршруты
 
-Проект создан для практики и демонстрации навыков разработки интернет-магазина на React с использованием REST API, маршрутизации, Context API, SCSS и сторонних React-библиотек.
+Все страницы используют общий layout с Header и Footer.
 
-## 👨‍💻 Author
+| Путь | Страница | Доступ |
+| --- | --- | --- |
+| `/` | Главная: категории и подборки товаров | Открытый |
+| `/catalog` | Каталог товаров | Открытый |
+| `/category/:name` | Товары выбранной категории | Открытый |
+| `/product/:id` | Карточка товара, характеристики, отзывы и похожие товары | Открытый |
+| `/search` | Результаты поиска товаров | Открытый |
+| `/about` | Информация о проекте | Открытый |
+| `/login` | Вход | Открытый |
+| `/regist` | Регистрация локального пользователя | Открытый |
+| `/cart` | Корзина | Только после входа |
+| `/profile` | Профиль пользователя | Только после входа |
 
-**Merdan**
+Защищённые маршруты `/cart` и `/profile` перенаправляют неавторизованного пользователя на `/login`.
 
-Frontend Developer
+## Основная функциональность
+
+- загрузка товаров, категорий и пользователей из DummyJSON;
+- поиск товаров через API, фильтрация по категориям и сортировка каталога;
+- просмотр подробной информации о товаре, рейтинга, отзывов и похожих товаров;
+- добавление товаров в корзину, изменение количества и удаление позиций;
+- расчёт общего количества товаров и итоговой стоимости;
+- состояние корзины и авторизации через Context API;
+- сохранение корзины и токена авторизации в `localStorage`;
+- вход через DummyJSON или локально зарегистрированную учётную запись;
+- адаптивная вёрстка, skeleton-загрузка, уведомления Toast и слайдеры Swiper.
+
+## Структура проекта
+
+```text
+src/
+├── components/   # Header, Footer, карточки товара и UI-компоненты
+├── context/      # AuthContext и CartContext
+├── hooks/        # пользовательские хуки
+├── layout/       # общий layout приложения
+├── pages/        # страницы и их SCSS
+├── router/       # маршруты и ProtectedRoute
+├── services/     # запросы к DummyJSON в api.js
+└── styles/       # глобальные стили и SCSS-переменные
+```
+
+Основные запросы к API собраны в `src/services/api.js`. Используется базовый адрес `https://dummyjson.com`.
+
+## Ограничения
+
+- Это демонстрационное клиентское приложение: отдельного backend и реального оформления заказа нет.
+- Регистрация пользователей выполняется локально и сохраняется в `localStorage`; данные не синхронизируются между браузерами.
+- Корзина также хранится только в `localStorage` текущего браузера.
+- Работа каталога, поиска и входа через Demo API зависит от доступности DummyJSON и сети.
+- Данные товаров, пользователей, корзин и отзывы предоставляются тестовым API и не являются данными реального магазина.
